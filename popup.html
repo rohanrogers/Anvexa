@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Anvexa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 360px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #e2e8f0;
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 20px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #a5b4fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header .version {
+      margin-left: auto;
+      font-size: 11px;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: 20px;
+      -webkit-text-fill-color: #64748b;
+    }
+
+    .body {
+      padding: 16px 20px 20px;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7c85a0;
+      margin-bottom: 6px;
+    }
+
+    .section-sublabel {
+      font-size: 11px;
+      color: #4b5563;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .key-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .key-row:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .key-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4f46e5;
+      background: rgba(99, 102, 241, 0.12);
+      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .key-index:hover {
+      background: rgba(99, 102, 241, 0.3);
+      transform: scale(1.12);
+    }
+
+    .key-index.selected {
+      background: #4f46e5;
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: #e2e8f0;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input::placeholder {
+      color: #4b5563;
+    }
+
+    input:focus {
+      border-color: rgba(99, 102, 241, 0.6);
+    }
+
+    .key-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .key-dot.set {
+      background: #059669;
+      opacity: 0.5;
+    }
+
+    .key-dot.active {
+      background: #10b981;
+      opacity: 1;
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+      animation: pulseActive 2s infinite;
+    }
+
+    @keyframes pulseActive {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      }
+
+      70% {
+        box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: white;
+      width: 100%;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-danger {
+      width: 100%;
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      margin-top: 8px;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-ghost {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .toggle-row+.toggle-row {
+      margin-top: 10px;
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 1px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #64748b;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background: #4f46e5;
+      border-color: #6366f1;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+      background: white;
+    }
+
+    .keys-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    .status {
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .status.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      display: block;
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      display: block;
+    }
+
+    .delay-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .delay-row label {
+      font-size: 13px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .delay-row .delay-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a5b4fc;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    .delay-row input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .delay-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.4);
+    }
+
+    .delay-reset {
+      font-size: 11px;
+      color: #64748b;
+      cursor: pointer;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 2px 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .delay-reset:hover {
+      color: #a5b4fc;
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #334155;
+      padding: 0 20px 14px;
+    }
+
+    .footer a {
+      color: #4f46e5;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="logo">✦</div>
+    <h1>Anvexa</h1>
+    <span class="version">v1.0</span>
+  </div>
+
+  <div class="body">
+
+    <div class="section">
+      <div class="section-label">API Keys</div>
+      <div class="section-sublabel">Add up to 10 keys — Anvexa switches automatically when one hits its quota. Click a
+        number to start from that key.</div>
+
+      <div class="key-row" id="row1">
+        <div class="key-index">1</div>
+        <input id="apiKey1" type="password" placeholder="AIza… key 1 (primary)">
+        <div class="key-dot" id="dot1"></div>
+      </div>
+      <div class="key-row" id="row2" style="display: none;">
+        <div class="key-index">2</div>
+        <input id="apiKey2" type="password" placeholder="AIza… key 2">
+        <div class="key-dot" id="dot2"></div>
+      </div>
+      <div class="key-row" id="row3" style="display: none;">
+        <div class="key-index">3</div>
+        <input id="apiKey3" type="password" placeholder="AIza… key 3">
+        <div class="key-dot" id="dot3"></div>
+      </div>
+      <div class="key-row" id="row4" style="display: none;">
+        <div class="key-index">4</div>
+        <input id="apiKey4" type="password" placeholder="AIza… key 4">
+        <div class="key-dot" id="dot4"></div>
+      </div>
+      <div class="key-row" id="row5" style="display: none;">
+        <div class="key-index">5</div>
+        <input id="apiKey5" type="password" placeholder="AIza… key 5">
+        <div class="key-dot" id="dot5"></div>
+      </div>
+      <div class="key-row" id="row6" style="display: none;">
+        <div class="key-index">6</div>
+        <input id="apiKey6" type="password" placeholder="AIza… key 6">
+        <div class="key-dot" id="dot6"></div>
+      </div>
+      <div class="key-row" id="row7" style="display: none;">
+        <div class="key-index">7</div>
+        <input id="apiKey7" type="password" placeholder="AIza… key 7">
+        <div class="key-dot" id="dot7"></div>
+      </div>
+      <div class="key-row" id="row8" style="display: none;">
+        <div class="key-index">8</div>
+        <input id="apiKey8" type="password" placeholder="AIza… key 8">
+        <div class="key-dot" id="dot8"></div>
+      </div>
+      <div class="key-row" id="row9" style="display: none;">
+        <div class="key-index">9</div>
+        <input id="apiKey9" type="password" placeholder="AIza… key 9">
+        <div class="key-dot" id="dot9"></div>
+      </div>
+      <div class="key-row" id="row10" style="display: none;">
+        <div class="key-index">10</div>
+        <input id="apiKey10" type="password" placeholder="AIza… key 10">
+        <div class="key-dot" id="dot10"></div>
+      </div>
+
+      <button class="btn btn-primary" id="saveKeys">💾 Save All Keys</button>
+      <div class="keys-summary" id="keysSummary">No keys saved</div>
+    </div>
+
+    <!-- Toggles Section -->
+    <div class="section">
+      <div class="section-label">Settings</div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Extension Enabled</div>
+          <div class="toggle-sub">Hover detection active</div>
+        </div>
+        <label class="switch">
+          <input id="enabled" type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Log Mode</div>
+          <div class="toggle-sub">Debug info in console (F12)</div>
+        </div>
+        <label class="switch">
+          <input id="logEnabled" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="delay-row">
+        <label>Hover Delay</label>
+        <input type="range" id="hoverDelay" min="500" max="8000" step="500" value="4000">
+        <span class="delay-val" id="delayVal">4.0s</span>
+        <button class="delay-reset" id="delayReset">Reset</button>
+      </div>
+    </div>
+
+    <!-- Actions Section -->
+    <div class="section">
+      <div class="section-label">Cache & Keys</div>
+      <button class="btn btn-ghost" id="clearCache">🗑️ Clear Answer Cache</button>
+      <button class="btn btn-danger" id="clearKeys">✕ Delete All API Keys</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="footer">
+    Get free keys at <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
